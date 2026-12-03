@@ -1,0 +1,40 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Haunted House - Horror Game</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="game-container">
+        <h1>👻 HAUNTED HOUSE</h1>
+
+        <div class="info">
+            <span id="status">Find the key and escape!</span>
+            <span id="keyStatus">🔑 Key: Not Found</span>
+        </div>
+
+        <div id="game">
+            <div id="player">🧍</div>
+            <div id="ghost">👹</div>
+            <div id="key">🔑</div>
+            <div id="door">🚪</div>
+        </div>
+
+        <div class="controls">
+            <p>Use arrow keys or WASD to move</p>
+            <button onclick="restartGame()">Restart Game</button>
+        </div>
+
+        <div id="result" class="hidden">
+            <h2 id="resultText"></h2>
+            <button onclick="restartGame()">Play Again</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
