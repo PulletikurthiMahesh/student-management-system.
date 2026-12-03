@@ -1,0 +1,79 @@
+
+const chatForm = document.getElementById("chatForm");
+const userInput = document.getElementById("userInput");
+const chatMessages = document.getElementById("chatMessages");
+const sendButton = document.getElementById("sendButton");
+const newChat = document.getElementById("newChat");
+
+let conversation = [];
+
+function addMessage(text, sender) {
+    const message = document.createElement("div");
+
+    message.className = `message ${sender}`;
+    message.textContent = text;
+
+    chatMessages.appendChild(message);
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+}
+
+chatForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+
+    const message = userInput.value.trim();
+
+    if (!message) return;
+
+    addMessage(message, "user");
+    userInput.value = "";
+
+    conversation.push({
+        role: "user",
+        content: message
+    });
+
+    sendButton.disabled = true;
+    sendButton.textContent = "Thinking...";
+
+    try {
+        const response = await fetch("/api/chat", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                messages: conversation
+            })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.error || "Something went wrong.");
+        }
+
+        addMessage(data.reply, "bot");
+
+        conversation.push({
+            role: "assistant",
+            content: data.reply
+        });
+
+    } catch (error) {
+        addMessage("Error: " + error.message, "bot");
+    } finally {
+        sendButton.disabled = false;
+        sendButton.textContent = "Send ➤";
+        userInput.focus();
+    }
+});
+
+newChat.addEventListener("click", () => {
+    conversation = [];
+    chatMessages.innerHTML = "";
+
+    addMessage(
+        "Hello! 👋 I'm your AI assistant. How can I help you today?",
+        "bot"
+    );
+});
